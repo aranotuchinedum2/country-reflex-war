@@ -14,7 +14,7 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", zIndex: 1 }}>
           <div style={{ fontSize: 118, fontWeight: 900, lineHeight: 0.98, letterSpacing: -4 }}>Which country</div>
-          <div style={{ fontSize: 118, fontWeight: 900, lineHeight: 0.98, letterSpacing: -4 }}>is faster?</div>
+          <div style={{ fontSize: 118, fontWeight: 900, lineHeight: 0.98, letterSpacing: -4 }}>is fastest?</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 34, zIndex: 1 }}>
           <div style={{ fontSize: 64, letterSpacing: 10 }}>🇳🇬 🇧🇷 🇮🇳 🇺🇸 🇯🇵 🇩🇪 🇿🇦 🇲🇽 🇮🇩 🇫🇷</div>
