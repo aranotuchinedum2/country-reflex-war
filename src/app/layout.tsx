@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://country-reflex-war.onrender.com"),
   title: "Country Reflex War: real-time reflex duels for your flag",
   description:
     "Two strangers from different countries. Best of five reflex rounds. Tap the bullseye first and score points for your country on the live global leaderboard.",
