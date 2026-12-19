@@ -212,7 +212,6 @@ export function useGame() {
       dispatch({ t: "match", info });
     });
     on<{ round: number; scores: [number, number] }>("round", (d) => {
-      seqRef.current = 0;
       dispatch({ t: "round", round: d.round, scores: d.scores });
     });
     on<{ round: number; x: number; y: number }>("target", (d) => {

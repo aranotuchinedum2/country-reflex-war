@@ -598,6 +598,8 @@ class Hub {
     m.phase = "wait";
     m.pending = null;
     m.done = [false, false];
+    m.seqs = [0, 0];
+    m.lastTap = [0, 0];
     const delay = randomInt(MIN_DELAY_MS, MAX_DELAY_MS + 1);
     m.appearAt = Date.now() + delay;
     const span = 1 - SAFE_MARGIN * 2;
