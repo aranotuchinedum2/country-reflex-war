@@ -239,9 +239,9 @@ export function Game({
 
   return (
     <div className="mx-auto flex h-[calc(100dvh-76px)] w-full max-w-3xl flex-col gap-3 px-3 pb-5 pt-2">
-      <header className="card card-white grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2">
-        <div id="my-score" className="flex items-center gap-2">
-          <Flag code={country} size={52} />
+      <header className="card card-white grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 px-2 py-2">
+        <div id="my-score" className="flex min-w-0 items-center gap-1.5">
+          <Flag code={country} size={44} />
           <div className="min-w-0">
             <p className="truncate text-xs font-black uppercase leading-tight">You · {countryName(country)}</p>
             <Pips n={scores[0]} tone="you" />
@@ -249,11 +249,11 @@ export function Game({
         </div>
         <div className="text-center">
           <p className="text-xs font-black uppercase tracking-widest text-[var(--ink-soft)]">Best of 5</p>
-          <p className="text-2xl font-black leading-none">Round {round?.n ?? 1}</p>
+          <p className="text-xl font-black leading-none whitespace-nowrap">Round {round?.n ?? 1}</p>
           {match.practice && <p className="text-[10px] font-black uppercase text-[var(--purple)]">Practice · no points</p>}
         </div>
-        <div className="flex flex-row-reverse items-center gap-2 text-right">
-          <Flag code={match.oppCountry} bot={match.oppBot} size={52} />
+        <div className="flex min-w-0 flex-row-reverse items-center gap-1.5 text-right">
+          <Flag code={match.oppCountry} bot={match.oppBot} size={44} />
           <div className="flex min-w-0 flex-col items-end">
             <p className="max-w-full truncate text-xs font-black uppercase leading-tight">{oppName}</p>
             <Pips n={scores[1]} tone="opp" />

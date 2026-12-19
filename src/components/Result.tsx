@@ -104,7 +104,7 @@ export function Result({ state, onPlayAgain, onHome }: { state: GameState; onPla
         )}
 
         <div className="flex w-full flex-col items-center gap-3">
-          <button type="button" className="btn w-full max-w-sm" onClick={onPlayAgain}>
+          <button type="button" className="btn btn-sm w-full max-w-sm whitespace-nowrap" onClick={onPlayAgain}>
             🔁 Play another stranger
           </button>
           <div className="grid w-full max-w-sm grid-cols-2 gap-3">
