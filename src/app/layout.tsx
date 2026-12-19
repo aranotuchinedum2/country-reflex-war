@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "Country Reflex War: real-time reflex duels for your flag",
   description:
     "Two strangers from different countries. Best of five reflex rounds. Tap the bullseye first and score points for your country on the live global leaderboard.",
+  twitter: {
+    card: "summary_large_image",
+    title: "Country Reflex War",
+    description: "Tap the bullseye faster than a stranger from another country. Win points for your flag!",
+  },
   openGraph: {
     title: "Country Reflex War",
     description: "Tap the bullseye faster than a stranger from another country. Win points for your flag!",

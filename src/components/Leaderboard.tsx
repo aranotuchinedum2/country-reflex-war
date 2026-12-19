@@ -1,6 +1,6 @@
 "use client";
 
-import { countryName } from "@/lib/countries";
+import { countryName, flagEmoji } from "@/lib/countries";
 import type { Pulse, RankedRow } from "@/lib/protocol";
 import { Flag } from "./Flag";
 
@@ -50,6 +50,11 @@ export function Leaderboard({
   const meInRows = rows.some((r) => r.code === myCountry);
   const me = pulse?.me && !meInRows ? pulse.me : null;
   const myRow = rows.find((r) => r.code === myCountry) ?? pulse?.me ?? null;
+  const leader = rows[0] ?? null;
+  const chaser = rows[1] ?? null;
+  const myIndex = rows.findIndex((r) => r.code === myCountry);
+  const ahead = myIndex > 0 ? rows[myIndex - 1] : null;
+  const gapToAhead = ahead && myRow ? ahead.points - myRow.points + 1 : null;
 
   return (
     <section className="board p-5 pb-6" aria-label="Live global country leaderboard">
@@ -62,6 +67,14 @@ export function Leaderboard({
             {pulse ? `${pulse.online} online` : "Live"}
           </span>
         </div>
+
+        {leader && (
+          <p className="mb-3 rounded-2xl border-4 border-[var(--ink)] bg-[var(--sun)] px-3 py-2 text-center text-base font-black text-[var(--ink)]">
+            {flagEmoji(leader.code)} {countryName(leader.code)} leads
+            {chaser ? ` by ${(leader.points - chaser.points).toLocaleString("en-US")} pts over ${flagEmoji(chaser.code)} ${countryName(chaser.code)}` : " the world"}
+            {ahead && gapToAhead ? ` · ${flagEmoji(myCountry!)} needs ${gapToAhead.toLocaleString("en-US")} pts to pass ${countryName(ahead.code)}` : myIndex === 0 ? " · that is you. Defend it!" : ""}
+          </p>
+        )}
 
         {rows.length === 0 ? (
           <div className="rounded-2xl bg-white/10 px-4 py-8 text-center">
@@ -107,6 +120,9 @@ export function Leaderboard({
           <span>👥 {pulse ? pulse.online : "–"} online</span>
           <span>🔎 {pulse ? pulse.searching : "–"} searching</span>
           <span>🌍 {pulse ? pulse.total : "–"} on the board</span>
+        </p>
+        <p className="mt-2 text-center text-xs font-bold text-white/70">
+          Built by <a className="underline decoration-2 underline-offset-2" href="https://chinedumaranotu.com" target="_blank" rel="noreferrer">Creative Jockey</a>
         </p>
       </div>
     </section>

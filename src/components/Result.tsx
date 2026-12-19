@@ -25,7 +25,7 @@ export function Result({ state, onPlayAgain, onHome }: { state: GameState; onPla
       ? `I just warmed up in Country Reflex War 🎯 Come fight for your flag!`
       : `I fought for ${flagEmoji(end!.myCountry)} ${countryName(end!.myCountry)} in Country Reflex War and ${
           won ? "WON" : "lost"
-        } ${end!.scores[0]}–${end!.scores[1]} (+${end!.pointsEarned} pts)! 🎯 Think you're faster?`;
+        } ${end!.scores[0]}–${end!.scores[1]} (+${end!.pointsEarned} pts)${liveRank && myRow && myRow.points > 0 ? ` and we are #${liveRank} in the world` : ""}! 🎯 Your country next?`;
     const url = typeof window !== "undefined" ? window.location.origin : "";
     try {
       if (navigator.share) {
