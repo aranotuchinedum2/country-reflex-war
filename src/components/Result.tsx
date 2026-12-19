@@ -25,7 +25,7 @@ export function Result({ state, onPlayAgain, onHome }: { state: GameState; onPla
     : `I fought for ${flagEmoji(end.myCountry)} ${countryName(end.myCountry)} in Country Reflex War and ${
         won ? "won" : "lost"
       } ${end.scores[0]}-${end.scores[1]}.${liveRank && myRow && myRow.points > 0 ? ` We are #${liveRank} in the world.` : ""} Which country is fastest?`;
-  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/?v=9` : "";
+  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/?v=10` : "";
 
   function postOnX() {
     const intent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
