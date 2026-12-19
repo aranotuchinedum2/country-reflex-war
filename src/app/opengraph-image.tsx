@@ -26,7 +26,7 @@ export default function Image() {
         <div style={{ position: "absolute", left: 250, top: 330, fontSize: 84, zIndex: 2 }}>👉</div>
         <div style={{ position: "absolute", right: 250, top: 330, fontSize: 84, zIndex: 2 }}>👈</div>
         <div style={{ marginTop: 28, background: "white", border: "6px solid #2a1650", borderRadius: 28, padding: "12px 30px", fontSize: 38, fontWeight: 900, zIndex: 1 }}>
-          Five rounds against a random stranger
+          Five duels against a random stranger
         </div>
       </div>
     ),
