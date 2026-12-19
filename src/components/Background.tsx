@@ -76,15 +76,15 @@ export function Background() {
       >
         <g opacity="0.95">
           {/* ferris wheel */}
-          <g transform="translate(930 120)">
-            <path d="M0 0 L-60 170 M0 0 L60 170" stroke="#2a1650" strokeWidth="8" strokeLinecap="round" />
+          <g transform="translate(825 128)">
+            <path d="M0 0 L-52 162 M0 0 L52 162" stroke="#2a1650" strokeWidth="8" strokeLinecap="round" />
             <g className="wheel" style={{ transformBox: "fill-box" }}>
-              <circle r="100" fill="none" stroke="#2a1650" strokeWidth="7" />
-              <circle r="100" fill="none" stroke="#ffd23f" strokeWidth="3" />
+              <circle r="84" fill="none" stroke="#2a1650" strokeWidth="7" />
+              <circle r="84" fill="none" stroke="#ffd23f" strokeWidth="3" />
               {Array.from({ length: 8 }, (_, i) => {
                 const a = (i / 8) * Math.PI * 2;
-                const x = Math.cos(a) * 100;
-                const y = Math.sin(a) * 100;
+                const x = Math.cos(a) * 84;
+                const y = Math.sin(a) * 84;
                 return (
                   <g key={i}>
                     <line x1="0" y1="0" x2={x} y2={y} stroke="#2a1650" strokeWidth="4" />
