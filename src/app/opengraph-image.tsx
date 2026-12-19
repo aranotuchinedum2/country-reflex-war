@@ -9,7 +9,7 @@ export default function Image() {
         {[
           ["🇳🇬", 70, 190], ["🇺🇸", 150, 300], ["🇬🇧", 70, 420],
           ["🇨🇦", 1050, 190], ["🇧🇷", 970, 300], ["🇯🇵", 1050, 420],
-          ["🇮🇳", 300, 70], ["🇲🇽", 830, 70],
+          ["🇮🇳", 180, 500], ["🇲🇽", 940, 500],
         ].map(([flag, left, top], i) => (
           <div key={i} style={{ position: "absolute", left: left as number, top: top as number, fontSize: 56 }}>{flag}</div>
         ))}
