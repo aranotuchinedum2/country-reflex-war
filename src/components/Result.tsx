@@ -115,7 +115,7 @@ export function Result({ state, onPlayAgain, onHome }: { state: GameState; onPla
               Copy result
             </button>
           </div>
-          <button type="button" className="text-sm font-black underline underline-offset-4" onClick={onHome}>
+          <button type="button" className="btn btn-sm btn-white" onClick={onHome}>
             🏠 Home
           </button>
           <p className="min-h-6 max-w-sm text-sm font-bold" role="status">

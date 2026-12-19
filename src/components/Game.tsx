@@ -10,11 +10,11 @@ import { Flag } from "./Flag";
 
 function Pips({ n, tone }: { n: number; tone: "you" | "opp" }) {
   return (
-    <div className="flex gap-1.5" aria-label={`${n} of ${WIN_ROUNDS} rounds won`}>
+    <div className="flex gap-1" aria-label={`${n} of ${WIN_ROUNDS} rounds won`}>
       {Array.from({ length: WIN_ROUNDS }, (_, i) => (
         <span
           key={i}
-          className={`grid h-7 w-7 place-items-center rounded-full border-[3px] border-[var(--ink)] text-sm ${
+          className={`grid h-6 w-6 place-items-center rounded-full border-[3px] border-[var(--ink)] text-sm ${
             i < n ? "pip-pop" : ""
           }`}
           style={{ background: i < n ? (tone === "you" ? "var(--sun)" : "var(--pink)") : "rgba(255,255,255,0.6)" }}
@@ -241,7 +241,7 @@ export function Game({
     <div className="mx-auto flex h-[calc(100dvh-76px)] w-full max-w-3xl flex-col gap-3 px-3 pb-5 pt-2">
       <header className="card card-white grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 px-2 py-2">
         <div id="my-score" className="flex min-w-0 items-center gap-1.5">
-          <Flag code={country} size={44} />
+          <Flag code={country} size={40} />
           <div className="min-w-0">
             <p className="truncate text-xs font-black uppercase leading-tight">You · {countryName(country)}</p>
             <Pips n={scores[0]} tone="you" />
@@ -253,7 +253,7 @@ export function Game({
           {match.practice && <p className="text-[10px] font-black uppercase text-[var(--purple)]">Practice · no points</p>}
         </div>
         <div className="flex min-w-0 flex-row-reverse items-center gap-1.5 text-right">
-          <Flag code={match.oppCountry} bot={match.oppBot} size={44} />
+          <Flag code={match.oppCountry} bot={match.oppBot} size={40} />
           <div className="flex min-w-0 flex-col items-end">
             <p className="max-w-full truncate text-xs font-black uppercase leading-tight">{oppName}</p>
             <Pips n={scores[1]} tone="opp" />
