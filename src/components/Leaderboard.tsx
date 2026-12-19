@@ -121,9 +121,6 @@ export function Leaderboard({
           <span>🔎 {pulse ? pulse.searching : "–"} searching</span>
           <span>🌍 {pulse ? pulse.total : "–"} on the board</span>
         </p>
-        <p className="mt-2 text-center text-xs font-bold text-white/70">
-          Built by <a className="underline decoration-2 underline-offset-2" href="https://chinedumaranotu.com" target="_blank" rel="noreferrer">Creative Jockey</a>
-        </p>
       </div>
     </section>
   );
