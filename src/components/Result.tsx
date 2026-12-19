@@ -20,26 +20,24 @@ export function Result({ state, onPlayAgain, onHome }: { state: GameState; onPla
   const myRow = pulse?.rows.find((r) => r.code === country) ?? pulse?.me ?? null;
   const roundsPts = end.scores[0];
 
-  async function share() {
-    const text = end!.practice
-      ? `I just warmed up in Country Reflex War 🎯 Which country is fastest?`
-      : `I fought for ${flagEmoji(end!.myCountry)} ${countryName(end!.myCountry)} in Country Reflex War and ${
-          won ? "won" : "lost"
-        } ${end!.scores[0]}-${end!.scores[1]}.${liveRank && myRow && myRow.points > 0 ? ` We are #${liveRank} in the world.` : ""} Which country is fastest?`;
-    const url = typeof window !== "undefined" ? `${window.location.origin}/?v=6` : "";
+  const shareText = end.practice
+    ? `I just warmed up in Country Reflex War 🎯 Which country is fastest?`
+    : `I fought for ${flagEmoji(end.myCountry)} ${countryName(end.myCountry)} in Country Reflex War and ${
+        won ? "won" : "lost"
+      } ${end.scores[0]}-${end.scores[1]}.${liveRank && myRow && myRow.points > 0 ? ` We are #${liveRank} in the world.` : ""} Which country is fastest?`;
+  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/?v=6` : "";
+
+  function postOnX() {
+    const intent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+    window.open(intent, "_blank", "noopener,noreferrer");
+  }
+
+  async function copyResult() {
     try {
-      if (navigator.share) {
-        await navigator.share({ title: "Country Reflex War", text, url });
-        return;
-      }
-    } catch (e) {
-      if ((e as DOMException)?.name === "AbortError") return;
-    }
-    try {
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      setShareMsg("Copied to clipboard! Paste it anywhere 📋");
+      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+      setShareMsg("Copied! Paste it anywhere 📋");
     } catch {
-      setShareMsg(`${text} ${url}`);
+      setShareMsg(`${shareText} ${shareUrl}`);
     }
     setTimeout(() => setShareMsg(null), 5000);
   }
@@ -106,21 +104,24 @@ export function Result({ state, onPlayAgain, onHome }: { state: GameState; onPla
         )}
 
         <div className="flex w-full flex-col items-center gap-3">
-          <button type="button" className="btn btn-big w-full max-w-sm" onClick={onPlayAgain}>
-            🔁 Play Again
+          <button type="button" className="btn w-full max-w-sm" onClick={onPlayAgain}>
+            🔁 Play another stranger
           </button>
           <div className="grid w-full max-w-sm grid-cols-2 gap-3">
-            <button type="button" className="btn btn-sm btn-white" onClick={share}>
-              📣 Share
+            <button type="button" className="btn btn-sm btn-white" onClick={postOnX}>
+              Post result on X
             </button>
-            <button type="button" className="btn btn-sm btn-white" onClick={onHome}>
-              🏠 Home
+            <button type="button" className="btn btn-sm btn-white" onClick={copyResult}>
+              Copy result
             </button>
           </div>
+          <button type="button" className="text-sm font-black underline underline-offset-4" onClick={onHome}>
+            🏠 Home
+          </button>
           <p className="min-h-6 max-w-sm text-sm font-bold" role="status">
             {shareMsg}
           </p>
-          <p className="text-sm font-bold text-[var(--ink)]/80">Play Again finds you a brand-new stranger.</p>
+          <p className="text-sm font-bold text-[var(--ink)]/80">Every match is a brand-new stranger.</p>
         </div>
       </div>
 
