@@ -1,0 +1,650 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #2a1650;
+  --ink-soft: #4b3a78;
+  --sky-1: #3fb8ff;
+  --sky-2: #bdeeff;
+  --sun: #ffd23f;
+  --sun-deep: #ffb703;
+  --red: #ff4f6d;
+  --teal: #19c3a6;
+  --purple: #8b5cf6;
+  --cream: #fff9e8;
+  --pink: #ff8fb8;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--sky-1);
+  color: var(--ink);
+  font-family: "Twemoji Country Flags", "Arial Rounded MT Bold", "Nunito", "Trebuchet MS", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 4px solid var(--purple);
+  outline-offset: 3px;
+}
+
+/* ---------- Scenery ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2fa8ff 0%, #7ad3ff 45%, #d4f5ff 78%, #fff3c4 100%);
+  pointer-events: none;
+}
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 999px;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 0 rgba(42, 22, 80, 0.08));
+  animation: drift linear infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud::before {
+  width: 45%;
+  height: 160%;
+  left: 14%;
+  top: -80%;
+}
+.cloud::after {
+  width: 35%;
+  height: 130%;
+  right: 16%;
+  top: -55%;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+.wheel {
+  transform-origin: 50% 50%;
+  animation: spin 40s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.bunting-sway {
+  transform-origin: 50% 0;
+  animation: sway 6s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-0.6deg);
+  }
+  to {
+    transform: rotate(0.6deg);
+  }
+}
+
+/* ---------- Cartoon UI kit ---------- */
+.card {
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 var(--ink);
+}
+.card-white {
+  background: #fff;
+}
+
+.btn {
+  --btn-bg: var(--sun);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 64px;
+  padding: 0.6rem 2rem;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--btn-bg);
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 7px 0 var(--ink);
+  transition: transform 0.12s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.12s;
+  touch-action: manipulation;
+  user-select: none;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px) rotate(-1deg) scale(1.03);
+  box-shadow: 0 10px 0 var(--ink);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+.btn-big {
+  min-height: 84px;
+  font-size: 2.2rem;
+  padding: 0.7rem 3rem;
+}
+.btn-teal {
+  --btn-bg: var(--teal);
+}
+.btn-red {
+  --btn-bg: var(--red);
+  color: #fff;
+}
+.btn-white {
+  --btn-bg: #fff;
+}
+.btn-sm {
+  min-height: 48px;
+  font-size: 1.05rem;
+  padding: 0.4rem 1.3rem;
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.title-arcade {
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--sun);
+  -webkit-text-stroke: 10px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 8px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.9rem;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--sun);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.flag-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 5px 0 var(--ink), inset 0 -6px 0 rgba(42, 22, 80, 0.1);
+  line-height: 1;
+  overflow: hidden;
+}
+.flag-badge > span {
+  display: block;
+  transform: translateY(2%);
+}
+
+.board {
+  position: relative;
+  background: #2a1650;
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 #130829;
+  color: #fff;
+}
+.bulbs {
+  position: absolute;
+  inset: 8px;
+  border-radius: 22px;
+  border: 4px dotted #ffd23f;
+  pointer-events: none;
+  animation: bulbs 1.6s steps(2) infinite;
+}
+@keyframes bulbs {
+  50% {
+    border-color: #ff8fb8;
+  }
+}
+.row-me {
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px #fff, 0 0 18px 4px rgba(255, 210, 63, 0.8);
+}
+
+/* ---------- Game ---------- */
+.arena {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 var(--ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+  transition: background 0.2s;
+}
+.arena-wait {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35) 0 12%, transparent 13%),
+    repeating-linear-gradient(45deg, #b9a6ff 0 28px, #c9baff 28px 56px);
+}
+.arena-live {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5), transparent 60%),
+    repeating-linear-gradient(45deg, #ffe58a 0 28px, #fff0b3 28px 56px);
+}
+.arena-ended {
+  background: repeating-linear-gradient(45deg, #d6f1ff 0 28px, #e6f8ff 28px 56px);
+}
+
+.target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: target-pop 0.42s cubic-bezier(0.2, 1.9, 0.4, 1) both;
+  filter: drop-shadow(0 6px 0 rgba(42, 22, 80, 0.35));
+}
+.target svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.target::before,
+.target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 5px solid var(--red);
+  animation: ring 1.2s ease-out infinite;
+}
+.target::after {
+  animation-delay: 0.6s;
+}
+.target-hit {
+  animation: target-squish 0.25s ease-out forwards;
+}
+.target-hit::before,
+.target-hit::after {
+  display: none;
+}
+.target-away {
+  animation: target-away 0.5s ease-in forwards;
+}
+.target-away::before,
+.target-away::after {
+  display: none;
+}
+@keyframes target-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(-40deg);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.2) rotate(8deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+  }
+}
+@keyframes ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes target-squish {
+  to {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes target-away {
+  to {
+    transform: translate(-50%, -20%) scale(0.5) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.burst {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.burst .ray {
+  transform-origin: 50% 50%;
+  animation: ray 0.6s ease-out forwards;
+}
+@keyframes ray {
+  from {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.splat {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: splat-in 0.25s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+@keyframes splat-in {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.wobble-a {
+  animation: wobble 0.45s ease-in-out;
+}
+.wobble-b {
+  animation: wobble2 0.45s ease-in-out;
+}
+@keyframes wobble2 {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  20% {
+    transform: rotate(-1.6deg) scale(0.985);
+  }
+  45% {
+    transform: rotate(1.4deg) scale(1.01);
+  }
+  70% {
+    transform: rotate(-0.8deg);
+  }
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  20% {
+    transform: rotate(-1.6deg) scale(0.985);
+  }
+  45% {
+    transform: rotate(1.4deg) scale(1.01);
+  }
+  70% {
+    transform: rotate(-0.8deg);
+  }
+}
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-12px) rotate(-1deg);
+  }
+  35% {
+    transform: translateX(11px) rotate(1deg);
+  }
+  55% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+.bonk {
+  animation: bonk 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes bonk {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(1.04, 0.9) translateY(10px);
+  }
+  55% {
+    transform: scale(0.98, 1.04) translateY(-4px);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.hammer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 5rem;
+  transform-origin: 85% 90%;
+  animation: hammer 0.9s ease-in-out both;
+  pointer-events: none;
+}
+@keyframes hammer {
+  0% {
+    transform: translate(-50%, -150%) rotate(40deg);
+    opacity: 0;
+  }
+  40% {
+    transform: translate(-50%, -80%) rotate(-20deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(-50%, -50%) rotate(-50deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-50deg);
+    opacity: 0;
+  }
+}
+
+.banner-pop {
+  animation: banner 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+@keyframes banner {
+  from {
+    transform: scale(0.3) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+.bob {
+  animation: bob 1.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+.dots span {
+  animation: dot 1.2s infinite;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+.fly-point {
+  position: fixed;
+  z-index: 60;
+  font-weight: 900;
+  font-size: 2.4rem;
+  color: var(--sun);
+  -webkit-text-stroke: 6px var(--ink);
+  paint-order: stroke fill;
+  pointer-events: none;
+  animation: fly 0.9s cubic-bezier(0.5, -0.3, 0.7, 1) 0.35s both;
+}
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(0, -20px) scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0), var(--dy, -200px)) scale(0.7);
+    opacity: 0.2;
+  }
+}
+.pip-pop {
+  animation: pip 0.5s cubic-bezier(0.2, 2, 0.4, 1);
+}
+@keyframes pip {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+}
+.confetti i {
+  position: absolute;
+  top: -6vh;
+  width: 12px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  to {
+    transform: translate3d(var(--sx, 0), 112vh, 0) rotate(var(--rot, 720deg));
+  }
+}
+
+.radar {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  animation: radar 2s ease-out infinite;
+}
+@keyframes radar {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.vs-in-left {
+  animation: slide-l 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.vs-in-right {
+  animation: slide-r 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes slide-l {
+  from {
+    transform: translateX(-120%) rotate(-20deg);
+  }
+}
+@keyframes slide-r {
+  from {
+    transform: translateX(120%) rotate(20deg);
+  }
+}
+.count-pop {
+  animation: count 0.9s ease-out both;
+}
+@keyframes count {
+  0% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+}
+.toast {
+  animation: banner 0.4s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sun) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .confetti,
+  .radar,
+  .cloud {
+    display: none !important;
+  }
+}
