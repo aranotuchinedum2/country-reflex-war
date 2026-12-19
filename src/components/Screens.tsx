@@ -43,9 +43,12 @@ export function Home({
             <span className="text-[var(--red)]">Reflex</span> War
           </h1>
         </div>
-        <p className="max-w-md text-xl font-extrabold leading-snug">
-          Two strangers. One target. Tap first, win for your whole country. 🎯
-        </p>
+        <div className="max-w-md">
+          <p className="text-2xl font-black leading-tight">Which country has the fastest fingers?</p>
+          <p className="mt-2 text-xl font-extrabold leading-snug">
+            You get a random stranger somewhere in the world and five reflex rounds. Every tap counts for your country. 🎯
+          </p>
+        </div>
 
         {geo === "loading" && (
           <div className="card card-white w-full max-w-md px-6 py-6" role="status">
@@ -66,7 +69,7 @@ export function Home({
           <div className="card card-white flex w-full max-w-md items-center gap-4 px-5 py-4 text-left">
             <Flag code={country} size={84} />
             <div className="min-w-0">
-              <p className="text-sm font-black uppercase tracking-widest text-[var(--ink-soft)]">You fight for</p>
+              <p className="text-sm font-black uppercase tracking-widest text-[var(--ink-soft)]">You are defending</p>
               <p className="truncate text-3xl font-black leading-tight">{countryName(country)}</p>
               <p className="text-sm font-bold text-[var(--ink-soft)]">Detected from your connection</p>
             </div>
@@ -87,6 +90,10 @@ export function Home({
         {geo === "failed" && country === null && (
           <p className="text-base font-extrabold text-[var(--ink)]">☝️ Pick your country to unlock the Play button.</p>
         )}
+        <p className="flex items-center gap-2 text-lg font-black" role="status">
+          <span className="inline-block h-3 w-3 rounded-full bg-green-500 shadow-[0_0_0_3px_rgba(34,197,94,0.25)]" aria-hidden />
+          {pulse ? `${pulse.online} online now · ${pulse.searching} searching` : "Connecting to the arena…"}
+        </p>
         {country && geo === "ok" && !connected && (
           <p className="text-sm font-extrabold" role="status">
             Warming up the arena…
