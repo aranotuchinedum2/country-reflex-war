@@ -44,7 +44,7 @@ export function Home({
           </h1>
         </div>
         <div className="max-w-md">
-          <p className="text-2xl font-black leading-tight">Which country has the fastest fingers?</p>
+          <p className="text-2xl font-black leading-tight">Which country is faster?</p>
           <p className="mt-2 text-xl font-extrabold leading-snug">
             You get a random stranger somewhere in the world and five reflex rounds. Every tap counts for your country. 🎯
           </p>
