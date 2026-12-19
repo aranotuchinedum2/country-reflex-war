@@ -22,11 +22,11 @@ export function Result({ state, onPlayAgain, onHome }: { state: GameState; onPla
 
   async function share() {
     const text = end!.practice
-      ? `I just warmed up in Country Reflex War 🎯 Come fight for your flag!`
+      ? `I just warmed up in Country Reflex War 🎯 Which country is fastest?`
       : `I fought for ${flagEmoji(end!.myCountry)} ${countryName(end!.myCountry)} in Country Reflex War and ${
-          won ? "WON" : "lost"
-        } ${end!.scores[0]}–${end!.scores[1]} (+${end!.pointsEarned} pts)${liveRank && myRow && myRow.points > 0 ? ` and we are #${liveRank} in the world` : ""}! 🎯 Your country next?`;
-    const url = typeof window !== "undefined" ? window.location.origin : "";
+          won ? "won" : "lost"
+        } ${end!.scores[0]}-${end!.scores[1]}.${liveRank && myRow && myRow.points > 0 ? ` We are #${liveRank} in the world.` : ""} Which country is fastest?`;
+    const url = typeof window !== "undefined" ? `${window.location.origin}/?v=6` : "";
     try {
       if (navigator.share) {
         await navigator.share({ title: "Country Reflex War", text, url });

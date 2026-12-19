@@ -7,8 +7,8 @@ export default function Image() {
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#59c7f2", color: "#2a1650", fontFamily: "Arial", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", left: -100, right: -100, bottom: -170, height: 300, background: "#2fbf71", borderTop: "8px solid #2a1650", borderRadius: "50%" }} />
         {[
-          ["🇳🇬", 64, 40, 56], ["🇧🇷", 430, 34, 50], ["🇯🇵", 760, 44, 54], ["🇬🇭", 1080, 38, 52],
-          ["🇮🇳", 120, 532, 54], ["🇲🇽", 560, 540, 52], ["🇮🇩", 1040, 528, 56],
+          ["🇳🇬", 64, 40, 56], ["🇺🇸", 260, 34, 52], ["🇧🇷", 450, 44, 50], ["🇬🇧", 620, 34, 52], ["🇯🇵", 790, 44, 54], ["🇬🇭", 1080, 38, 52],
+          ["🇮🇳", 120, 532, 54], ["🇨🇦", 360, 540, 54], ["🇲🇽", 620, 532, 52], ["🇮🇩", 1040, 528, 56],
         ].map(([flag, left, top, fontSize], i) => (
           <div key={i} style={{ position: "absolute", left: left as number, top: top as number, fontSize: fontSize as number }}>{flag}</div>
         ))}
